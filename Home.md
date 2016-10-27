@@ -12,7 +12,7 @@ For our convenience, we are using the **ARM model** in the tests.
 
 The VM image used in the tests is [CernVM](http://cernvm.cern.ch/portal/downloads), who includes a setup ready to work with Azure and a CVMFS client with access to the Belle II repositories.
 
-The communication with the Azure infrastructure can be handled by the [web portal](https://portal.azure.com), the client for PowerShell, the client for Bash and the Python SDK.
+The communication with the Azure infrastructure can be handled by the [web portal](https://portal.azure.com), the client for PowerShell, the client for Bash and the SDK for several languajes (Python, Javascript, Ruby, etc).
 
 ## Table of contents
 
