@@ -52,13 +52,13 @@ To deploy a Virtual Machine, a Storage Account, a Container and a Key Vault are 
 Create a Storage Account, where the containers of files (like the OS images or VHD's) will be located. In our testing, the name of the Storage Account will be **BelleStorage**:
  
  ```
- $ azure resource create TestingDIRAC BelleStorage "Microsoft.Storage/storageAccounts" "japaneast" -o "2015-06-15" -p '{"accountType": "Standard_LRS"}'
+ $ azure resource create TestingDIRAC bellestorage "Microsoft.Storage/storageAccounts" "japaneast" -o "2015-06-15" -p '{"accountType": "Standard_LRS"}'
  ```
 
  or
 
  ```
- $ azure storage account create BelleStorage --resource-group TestingDIRAC --location japaneast --kind Storage --sku-name PLRS
+ $ azure storage account create bellestorage --resource-group TestingDIRAC --location japaneast --kind Storage --sku-name PLRS
     
  ```
 
@@ -66,13 +66,13 @@ Create a Storage Account, where the containers of files (like the OS images or V
  
  ```
  $ azure resource list TestingDIRAC  
- $ azure storage account show BelleStorage
+ $ azure storage account show bellestorage
  ```
 
 Then list storage account keys:  
  
  ```
- $ azure storage account keys list BelleStorage --resource-group TestingDIRAC
+ $ azure storage account keys list bellestorage --resource-group TestingDIRAC
  ```
 
  Keep the **key1**, is the one used to interact with the storage account.
@@ -82,7 +82,7 @@ Then list storage account keys:
 Create a container to storage the CernVM VHD file. Here, we use the name **CernVM-image** for the container:
 
  ```
- $ azure storage container create --account-name BelleStorage --account-key <key1> --container CernVM-image
+ $ azure storage container create --account-name bellestorage --account-key <key1> --container CernVM-image
  ```
 
 Once created, we can upload the VHD file of CernVM to the container:
