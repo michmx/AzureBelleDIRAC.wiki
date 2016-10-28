@@ -49,7 +49,7 @@ To deploy a Virtual Machine, a Storage Account, a Container and a Key Vault are 
 ### Storage Account
 
 
-Create a Storage Account, where the containers of files (like the OS images or VHD's) will be located. In our testing, the name of the Storage Account will be **BelleStorage**:
+Create a Storage Account, where the containers of files (like the OS images or VHD's) will be located. In our testing, the name of the Storage Account will be **bellestorage**:
  
  ```
  $ azure resource create TestingDIRAC bellestorage "Microsoft.Storage/storageAccounts" "japaneast" -o "2015-06-15" -p '{"accountType": "Standard_LRS"}'
@@ -79,22 +79,22 @@ Then list storage account keys:
 
 ### Containers
 
-Create a container to storage the CernVM VHD file. Here, we use the name **CernVM-image** for the container:
+Create a container to storage the CernVM VHD file. Here, we use the name **cernvmimage** for the container:
 
  ```
- $ azure storage container create --account-name bellestorage --account-key <key1> --container CernVM-image
+ $ azure storage container create --account-name bellestorage --account-key <key1> --container cernvmimage
  ```
 
 Once created, we can upload the VHD file of CernVM to the container:
 
  ```
- $ azure storage blob upload --blobtype page --account-name BelleStorage --account-key <key1> --container CernVM-image path/to/disk/yourdisk.vhd
+ $ azure storage blob upload --blobtype page --account-name bellestorage --account-key <key1> --container cernvmimage path/to/disk/yourdisk.vhd
  ```
 
-Create a container for the hard disk of the virtual machines (VHD). In our example, we call it **vhd-files**:
+Create a container for the hard disk of the virtual machines (VHD). In our example, we call it **vhdfiles**:
 
  ```
- $ azure storage container create --account-name BelleStorage --account-key <key1> --container vhd-files
+ $ azure storage container create --account-name bellestorage --account-key <key1> --container vhdfiles
  ```
 
 ### Key Vault
